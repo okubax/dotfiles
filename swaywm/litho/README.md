@@ -58,12 +58,6 @@ switched automatically along with everything else
 `mutt/colors/litho_{dark,light}.muttrc` — approximated to the
 nearest xterm 256-color, since mutt has no truecolor support).
 
-Litho also ships a KDE Frameworks color scheme
-(`{dark,light}/Litho{Dark,Light}.colors`) — once symlinked/copied into
-`~/.local/share/color-schemes/`, `litho-theme` applies the matching one
-automatically via `plasma-apply-colorscheme LithoDark`/`LithoLight` on
-every switch, same as every other family's KDE schemes.
-
 ## Coexisting with other themes
 
 Only one theme family drives sway/mako/waybar/wofi's chrome at a time,

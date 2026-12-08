@@ -95,25 +95,14 @@ sed -i -E "s|^#include (\./colors/verdigris_${target}\.conf)|include \1|" "$KITT
 #    truecolor hex — mutt has no truecolor support).
 sed -i -E "s@source ~/\.config/mutt/colors/[a-z]+_(dark|light)\.muttrc@source ~/.config/mutt/colors/verdigris_${target}.muttrc@" "$MUTT_CONF"
 
-# 6. Qt/KDE apps (Kleopatra, Kwalletmanager, ...) don't read swaywm/*/active or any of
-#    the above - they read ~/.config/kdeglobals, which plasma-apply-colorscheme
-#    populates from the matching ~/.local/share/color-schemes/*.colors file.
-#    Without this they silently keep whatever scheme was last applied,
-#    disconnected from the sway-level theme entirely.
-target_cap="$(tr '[:lower:]' '[:upper:]' <<< "${target:0:1}")${target:1}"
-if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
-    plasma-apply-colorscheme "Verdigris${target_cap}" >/dev/null 2>&1 || true
-    echo "  Qt/KDE colour scheme applied (Verdigris${target_cap})"
-fi
-
-# 7. Firefox doesn't read swaywm/*/active either - it has its own
+# 6. Firefox doesn't read swaywm/*/active either - it has its own
 #    top-level active symlink that a static userChrome.css/userContent.css
 #    stub in the live profile always @imports. It doesn't hot-reload
 #    chrome CSS, so this only takes effect on restart.
 ln -sfn "verdigris/$target" "$HOME/.cfg-tzevaot/firefox/active"
 echo "  Firefox theme set (restart to see it)"
 
-# 8. Reload the running apps
+# 7. Reload the running apps
 if [[ -n "${SWAYSOCK:-}" ]] && swaymsg -t get_version >/dev/null 2>&1; then
     swaymsg reload >/dev/null
     echo "  sway reloaded"

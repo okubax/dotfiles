@@ -61,10 +61,9 @@ Desktop and vim, Litho Dark and Verdigris Dark side by side.
   no separate switcher, the two `<family>-theme` scripts below also cover
   this (restart Firefox to see a switch take effect).
 - **Wallpaper**: generated with `bin/scheme_wallpaper.py`, built around each family's role-based palette (`bg`/`fg`/`accent`/...), the same roles each `palette.md` already documents. Desktop wallpapers and swaylock backgrounds for both ship pre-generated in `img/wallpapers/`.
-- **GTK**: `breeze-gtk` (Breeze widget theme for GTK2/3), set via `gtk-3.0`/`gtk-4.0` `settings.ini` (`gtk-theme-name=Breeze`, `gtk-icon-theme-name=breeze`, `gtk-cursor-theme-name=breeze_cursors`), a neutral widget theme independent of which of the two colorschemes above is active
-- **Qt**: `breeze5` (Qt5 Breeze style) via qt5ct/qt6ct
-- **KDE color schemes**: each theme family ships a matching KDE Frameworks color scheme (`swaywm/<family>/<variant>/<Family><Variant>.colors`, e.g. `swaywm/verdigris/dark/VerdigrisDark.colors`), generated straight from that variant's `palette.md` so KDE apps (Okular, Dolphin, etc.) match the active desktop palette. Once the `.colors` files are symlinked/copied into `~/.local/share/color-schemes/`, each `<family>-theme` script applies the matching one automatically via `plasma-apply-colorscheme <Family><Variant>` on every switch, so switching sway themes switches this too. Requires `QT_QPA_PLATFORMTHEME=kde` (via `plasma-integration`) for full KDE Frameworks apps to pick up `kdeglobals`, not `qt5ct`/`qt6ct`. Gotcha: `plasma-apply-colorscheme` tracks the active scheme by *name*, not file content; if you hand-edit a `.colors` file without renaming it, it won't notice the content changed, so force a refresh by applying a different scheme and back.
-- **Icons / Cursors**: `breeze-icons`, `breeze-cursors`
+- **GTK**: Adwaita, set via `gtk-3.0`/`gtk-4.0` `settings.ini` (`gtk-theme-name=Adwaita`, `gtk-icon-theme-name=Adwaita`, `gtk-cursor-theme-name=Adwaita`), independent of which of the two colorschemes above is active
+- **Qt**: Fusion style + Adwaita icon theme via qt5ct/qt6ct (`QT_QPA_PLATFORMTHEME=qt5ct`)
+- **Icons / Cursors**: Adwaita (`adwaita-icon-theme`)
 - **Theme Tools**: nwg-look for GTK3/4 theme management
 
 ## Installation

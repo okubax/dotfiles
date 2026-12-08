@@ -55,12 +55,6 @@ switched automatically along with everything else
 `mutt/colors/verdigris_{dark,light}.muttrc` — approximated to the
 nearest xterm 256-color, since mutt has no truecolor support).
 
-Verdigris also ships a KDE Frameworks color scheme
-(`{dark,light}/Verdigris{Dark,Light}.colors`) — once symlinked/copied into
-`~/.local/share/color-schemes/`, `verdigris-theme` applies the matching one
-automatically via `plasma-apply-colorscheme VerdigrisDark`/`VerdigrisLight` on
-every switch, same as every other family's KDE schemes.
-
 ## Coexisting with other themes
 
 Only one theme family drives sway/mako/waybar/wofi's chrome at a time,
