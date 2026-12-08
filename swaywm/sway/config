@@ -93,6 +93,13 @@ exec /usr/lib/polkit-kde-authentication-agent-1
 # Export critical environment variables to the systemd/D-Bus user session
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway GDK_BACKEND=wayland
 
+# gnome-keyring provides org.freedesktop.secrets (Chrome/Nextcloud credential storage).
+# Unlike kwallet, --start alone doesn't create its default collection - normally PAM
+# feeds --login a password to do that. We have no PAM hook, so do it here with an
+# empty password (matching kwallet's own unprotected-by-default behaviour), then
+# --start completes the daemon using that unlocked state.
+exec sh -c 'printf "" | gnome-keyring-daemon --login; gnome-keyring-daemon --start --daemonize --components=secrets'
+
 # Force systemd to stop any frozen portal instances and track the new session variables
 exec systemctl --user stop xdg-desktop-portal xdg-desktop-portal-wlr
 exec systemctl --user start xdg-desktop-portal
