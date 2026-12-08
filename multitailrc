@@ -1,4 +1,4 @@
-# ~/.multitailrc - used by `ii-start multitail`/`ii-sway chat` (multitail -CS ii ...),
+# ~/.multitailrc - used by `irc multitail`/`ii-sway chat` (multitail -CS ii ...),
 # applied via the "ii" colorscheme (defaultcscheme below) to every channel's
 # `out` FIFO file, whichever network/channel it's for - nothing here is
 # per-channel, so it covers every channel in ~/.config/ii/networks.conf

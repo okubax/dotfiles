@@ -6,7 +6,7 @@
 # Usage: ii-sway {chat|quick-chat|compose|status|monitor [channel]}
 #
 # Networks/channels are NOT hardcoded here — they're sourced from
-# ~/.config/ii/networks.conf (shared with ii-start), so adding a channel
+# ~/.config/ii/networks.conf (shared with irc), so adding a channel
 # there is all it takes for quick-chat/compose/monitor to pick it up.
 
 NETWORKS_FILE="$HOME/.config/ii/networks.conf"
@@ -48,7 +48,7 @@ resolve_channel() {
 
 launch_full_chat() {
     local cmd
-    cmd=$(~/bin/ii-start multitail-quiet)
+    cmd=$(~/bin/irc multitail-quiet)
     if [ $? -eq 0 ] && [ -n "$cmd" ]; then
         exec kitty -e sh -c "$cmd"
     else
@@ -59,7 +59,7 @@ launch_full_chat() {
 case "$1" in
     "chat"|"quick-chat")
         # Both launch the same dynamic multitail view, built from whichever
-        # channels are actually live right now (via ii-start multitail-quiet),
+        # channels are actually live right now (via irc multitail-quiet),
         # rather than a separately hand-maintained file list that can drift
         # out of sync with the real channel set.
         launch_full_chat
@@ -86,7 +86,7 @@ case "$1" in
 
     "status")
         # Show ii status in a notification
-        status=$(~/bin/ii-start status 2>&1)
+        status=$(~/bin/irc status 2>&1)
         notify-send "ii IRC Status" "$status" --urgency=normal
         ;;
 

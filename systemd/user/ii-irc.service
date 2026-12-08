@@ -6,13 +6,13 @@ StartLimitIntervalSec=0
 
 [Service]
 Type=simple
-# ii-start watchdog both cold-starts (nothing connected yet looks the same
+# irc watchdog both cold-starts (nothing connected yet looks the same
 # to it as something that just dropped) and supervises forever after,
 # reconnecting+reauthenticating+rejoining any network whose ii process dies.
-ExecStart=/home/YOUR_USERNAME/bin/ii-start watchdog
+ExecStart=/home/YOUR_USERNAME/bin/irc watchdog
 Restart=always
 RestartSec=10
-# ii-start watchdog redirects its own output to ~/.local/state/ii-irc/watchdog.log
+# irc watchdog redirects its own output to ~/.local/state/ii-irc/watchdog.log
 # (timestamped, trimmed by sweep), so nothing should reach the journal here.
 StandardOutput=null
 StandardError=null

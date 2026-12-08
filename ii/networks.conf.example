@@ -1,7 +1,7 @@
 # ~/.config/ii/networks.conf
 #
 # Single source of truth for ii's networks/channels/nicks. Sourced by BOTH
-# ii-start and ii-sway — add or remove a network/channel HERE ONCE and every
+# irc and ii-sway — add or remove a network/channel HERE ONCE and every
 # subcommand (list-channels, watchdog, quick-chat, compose, monitor) picks
 # it up automatically.
 #

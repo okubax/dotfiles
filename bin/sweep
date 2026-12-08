@@ -139,7 +139,7 @@ clean_ii_irc_log(){
   if [ ! -f "$f" ]; then echo "   ${DIM}none yet${NC}"; return; fi
   before=$(stat -c%s "$f" 2>/dev/null || echo 0)
   tmp=$(mktemp "${f}.XXXXXX") || return
-  # ii-start's watchdog mode stamps every line itself ("YYYY-MM-DD HH:MM:SS msg")
+  # irc's watchdog mode stamps every line itself ("YYYY-MM-DD HH:MM:SS msg")
   # via an awk prefix, same format as offlineimap's log above, so the same
   # keep/drop-by-timestamp trick applies here too.
   awk -v cutoff="$(date -d "-${II_IRC_LOG_KEEP_DAYS} day" +%s)" '

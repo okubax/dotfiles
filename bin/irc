@@ -1,5 +1,5 @@
 #!/bin/bash
-# ii-start - Improved ii IRC client startup script
+# irc - ii IRC client startup/control script (start/stop/restart/status/watchdog)
 
 # Configuration
 IRC_HOME="$HOME/irc"

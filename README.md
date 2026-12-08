@@ -43,7 +43,7 @@ Desktop and vim, Litho Dark and Verdigris Dark side by side.
 - **Music**: MPD + ncmpcpp + mpc
 - **Calendar / Calculator**: gsimplecal, qalculate-qt
 - **Cloud Sync**: Nextcloud client
-- **IRC**: ii + stunnel + multitail (see `bin/ii-start`, `bin/ii-sway`)
+- **IRC**: ii + stunnel + multitail (see `bin/irc`, `bin/ii-sway`)
 - **Email**: offlineimap (IMAP → local Maildir sync) + mutt (reads the Maildir, no IMAP of its own) + msmtp (sending), OAuth2 via ortie. See [Email Setup](#email-setup) below, and [the most recent writeup of this setup](https://okubax.co.uk/2026/11/17/keeping-offline-mail-sync-honest-about-oauth-tokens/) on how the pieces fit together.
 
 **Theming**
@@ -203,7 +203,7 @@ Follow with `./bootstrap.sh link` to create the new symlink.
 - `litho-theme`: switch the whole desktop between Litho Dark and Light in one command
 - `verdigris-theme`: switch the whole desktop between Verdigris Dark and Light in one command
 - `scheme_wallpaper.py`: wallpaper generator for both themes' role-based palettes
-- `ii-start` / `ii-sway`: manage the ii IRC client and its Sway/wofi integration
+- `irc` / `ii-sway`: manage the ii IRC client and its Sway/wofi integration
 - `deploy_websites.sh` / `godaddy-server-backup.sh`: static site deployment and full server-home backup (configured via config file/env vars)
 - `btrfs-snapshot-backup.sh` / `borg-system-backup.sh`: btrfs snapshot+send backups and Borg full-system backups
 - `filesearch.py`: file search tool
