@@ -145,11 +145,10 @@ bindsym mod1+b exec $HOME/.tor-browser/Browser/start-tor-browser
 bindsym mod1+e exec kitty --class mutt -e mutt
 
 # File managers
-bindsym mod1+shift+f exec dolphin
 bindsym $mod+Shift+r exec kitty -e ranger
 
 # Development and productivity
-bindsym mod1+c exec kate
+bindsym mod1+c exec kitty -e vim
 
 # Gaming
 # Steam isn't HiDPI-aware, so it renders at 1x and gets blurrily upscaled on
@@ -162,7 +161,7 @@ bindsym mod1+g exec GDK_SCALE=2 GDK_DPI_SCALE=0.7 steam
 bindsym $mod+shift+t exec kitty -e htop
 bindsym $mod+a exec gsimplecal
 bindsym mod1+n exec nextcloud
-bindsym $mod+c exec qalculate-qt
+bindsym $mod+c exec kitty --class qalc -e qalc
 
 # Screenshot tools
 bindsym $mod+p exec swayshot
@@ -285,7 +284,8 @@ assign [app_id="libreoffice-calc"] 4
 for_window [app_id="imv"] floating enable
 for_window [app_id="pwvucontrol"] floating enable
 for_window [app_id="nwg-displays"] floating enable
-for_window [app_id="qalculate-qt"] floating enable
+for_window [app_id="qalc"] floating enable
+for_window [app_id="mpv"] floating enable
 for_window [window_type="dialog"] floating enable
 for_window [window_role="dialog"] floating enable
 

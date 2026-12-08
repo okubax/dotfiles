@@ -95,7 +95,7 @@ sed -i -E "s|^#include (\./colors/litho_${target}\.conf)|include \1|" "$KITTY_CO
 #    truecolor hex — mutt has no truecolor support).
 sed -i -E "s@source ~/\.config/mutt/colors/[a-z]+_(dark|light)\.muttrc@source ~/.config/mutt/colors/litho_${target}.muttrc@" "$MUTT_CONF"
 
-# 6. Qt/KDE apps (Okular, Dolphin, ...) don't read swaywm/*/active or any of
+# 6. Qt/KDE apps (Kleopatra, Kwalletmanager, ...) don't read swaywm/*/active or any of
 #    the above - they read ~/.config/kdeglobals, which plasma-apply-colorscheme
 #    populates from the matching ~/.local/share/color-schemes/*.colors file.
 #    Without this they silently keep whatever scheme was last applied,
