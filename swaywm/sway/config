@@ -65,6 +65,12 @@ input type:touchpad {
     natural_scroll enabled
 }
 
+# default-cursors (which replaced breeze-cursors as the system fallback theme)
+# only *inherits* from Adwaita rather than naming it directly, and wlroots
+# doesn't reliably follow that inheritance chain, falling back to a tiny
+# built-in placeholder cursor. Name the real theme explicitly instead.
+seat seat0 xcursor_theme Adwaita 24
+
 # Drag floating windows: $mod + left mouse button
 floating_modifier $mod normal
 
