@@ -299,6 +299,7 @@ for_window [app_id="pwvucontrol"] floating enable
 for_window [app_id="nwg-displays"] floating enable
 for_window [app_id="qalc"] floating enable
 for_window [app_id="mpv"] floating enable
+for_window [app_id="swayimg"] floating enable
 for_window [window_type="dialog"] floating enable
 for_window [window_role="dialog"] floating enable
 
