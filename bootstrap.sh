@@ -56,6 +56,7 @@ startpage|.startpage
 urlview|.urlview
 vim|.vim
 vimrc|.vimrc
+xdg-desktop-portal/sway-portals.conf|.config/xdg-desktop-portal/sway-portals.conf
 swaywm/mako|.config/mako
 swaywm/sway|.config/sway
 swaywm/swaylock|.config/swaylock
