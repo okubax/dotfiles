@@ -26,6 +26,8 @@ Desktop and vim, Litho Dark and Verdigris Dark side by side.
 - **Lock Screen**: Swaylock (plain wallpaper, theme-colored indicator ring matching whichever of the two colorschemes is active: accent typing, warning-color verifying, red wrong password, purple/violet Caps Lock) with swayidle (auto-lock, lock on suspend). Uses vanilla swaylock; blur/clock require the swaylock-effects fork instead.
 - **Clipboard**: cliphist + wl-clipboard (history picker bound to Alt+h)
 - **Screenshots**: swayshot (full screen / window / region)
+- **Secrets**: gnome-keyring (Secret Service D-Bus API — credential storage for Chrome and the Nextcloud client), bootstrapped at session start and exposed through `xdg-desktop-portal-gnome` per `xdg-desktop-portal/sway-portals.conf`
+- **Privilege Prompts**: polkit-gnome (no agent runs by default outside a DE like GNOME/KDE, so sway needs one explicitly)
 - **Shell**: ZSH with modular configuration
 
 **Waybar modules**
@@ -37,11 +39,24 @@ Desktop and vim, Litho Dark and Verdigris Dark side by side.
 - Keyboard layout (gb/us, click to switch), battery, system tray, clock with calendar
 
 **Applications**
+
+Deliberately terminal-first: a 2026 pass dropped most GUI apps that had a
+workable TUI/CLI/terminal-native equivalent (file manager, editor, calculator,
+media/document/image viewers, archive tool, file transfer), in favor of
+lighter tools with little to no desktop-environment baggage. GUI apps stay
+where there's no sensible terminal equivalent (browsers, Nextcloud sync).
+
 - **Web Browsers**: Firefox, Firefox Developer Edition, Google Chrome, Tor Browser
-- **File Managers**: ranger (terminal), Dolphin (GUI)
-- **Text Editors**: vim (native packages, `vim/pack`), Kate
+- **File Manager**: ranger, with image previews; opens files via `ranger/rifle.conf`'s handlers below
+- **Text Editor**: vim (native packages, `vim/pack`)
 - **Music**: MPD + ncmpcpp + mpc
-- **Calendar / Calculator**: gsimplecal, qalculate-qt
+- **Video / Audio**: mpv
+- **Documents**: zathura (PDF, djvu)
+- **Images**: swayimg — floats at the real image size rather than tiling fullscreen (see the `for_window` rule in `swaywm/sway/config`); its own `size = image` config option doesn't work reliably, so `rifle.conf` passes `--size` explicitly, detected via ImageMagick's `identify`
+- **Archives**: atool
+- **Ad-hoc File Transfer**: magic-wormhole (peer-to-peer, no account)
+- **Scanning**: simple-scan
+- **Calendar / Calculator**: gsimplecal, qalc (from libqalculate)
 - **Cloud Sync**: Nextcloud client
 - **IRC**: ii + stunnel + multitail (see `bin/irc`, `bin/ii-sway`)
 - **Email**: offlineimap (IMAP → local Maildir sync) + mutt (reads the Maildir, no IMAP of its own) + msmtp (sending), OAuth2 via ortie. See [Email Setup](#email-setup) below, and [the most recent writeup of this setup](https://okubax.co.uk/2026/11/17/keeping-offline-mail-sync-honest-about-oauth-tokens/) on how the pieces fit together.
@@ -99,15 +114,17 @@ to start (CSS parse error) until you do.
 ```bash
 sudo pacman -S sway waybar mako swaylock swayidle wofi wl-clipboard cliphist kitty zsh ranger vim
 sudo pacman -S brightnessctl playerctl ttf-cascadia-code ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
-sudo pacman -S breeze breeze-gtk breeze5 breeze-icons breeze-cursors    # GTK/Qt widget theme, independent of the two sway colorschemes
+sudo pacman -S adwaita-icon-theme gnome-themes-extra                 # GTK/Qt widget theme, independent of the two sway colorschemes
+sudo pacman -S gnome-keyring xdg-desktop-portal xdg-desktop-portal-gnome polkit-gnome   # secrets, portals, privilege-prompt agent - sway has none of these by default
 ```
 
 ### Optional
 ```bash
 sudo pacman -S mpd mpc ncmpcpp pipewire pipewire-pulse wireplumber   # Music / audio
-sudo pacman -S gsimplecal qalculate-qt dolphin                       # Desktop utilities
-sudo pacman -S kate                                                  # Text editor (GUI)
-sudo pacman -S qt5ct qt6ct nwg-look                                  # Theme management tools (set Qt style to breeze in qt5ct/qt6ct)
+sudo pacman -S mpv zathura zathura-pdf-poppler swayimg imagemagick   # Video/audio, PDF/djvu, images (imagemagick's `identify` sizes swayimg's window correctly - see ranger/rifle.conf)
+sudo pacman -S atool magic-wormhole simple-scan                      # Archives, ad-hoc file transfer, scanning
+sudo pacman -S gsimplecal libqalculate                               # Calendar, calculator (qalc)
+sudo pacman -S qt5ct qt6ct nwg-look                                  # Theme management tools (set Qt style to Fusion in qt5ct/qt6ct)
 sudo pacman -S nethogs pacman-contrib trash-cli                      # netusage / sweep helpers
 sudo pacman -S python-pillow python-numpy                            # scheme_wallpaper.py
 sudo pacman -S offlineimap mutt msmtp pass w3m urlview                # Email (see Email Setup); OAuth2 accounts also need ortie (AUR/github.com/pimalaya/ortie)
