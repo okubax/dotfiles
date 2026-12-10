@@ -220,7 +220,7 @@ Follow with `./bootstrap.sh link` to create the new symlink.
 - `verdigris-theme`: switch the whole desktop between Verdigris Dark and Light in one command
 - `scheme_wallpaper.py`: wallpaper generator for both themes' role-based palettes
 - `irc` / `ii-sway`: manage the ii IRC client and its Sway/wofi integration
-- `deploy_websites.sh` / `godaddy-server-backup.sh`: static site deployment and full server-home backup (configured via config file/env vars)
+- `deploy_websites.sh`: static site deployment (configured via config file/env vars)
 - `btrfs-snapshot-backup.sh` / `borg-system-backup.sh`: btrfs snapshot+send backups and Borg full-system backups
 - `filesearch.py`: file search tool
 - `sysglance.sh`: system overview at a glance (host/CPU/memory/GPU/storage/network/power)

@@ -37,11 +37,6 @@ alias stopprint="systemctl stop org.cups.cupsd.service" # Stop printing
 alias deployfast="deploy --skip-test"
 alias deploy-dry-fast="deploy --dry-run --skip-test"
 
-# GoDaddy server backup (~/bin/godaddy-server-backup.sh)
-alias backup-gd="godaddy-server-backup.sh"
-alias backup-gd-dry="backup-gd --dry-run"       # Preview only: nothing written or deleted
-alias backup-gd-verbose="backup-gd --verbose"   # Per-file progress
-
 # Organize files by extension into categorized folders (-r recursive, -d dry-run)
 alias organize="organize_files.sh -r"
 alias organize-preview="organize_files.sh -r -d"
